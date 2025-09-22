@@ -71,13 +71,16 @@ const rotateIcon = (icon) => {
     }, 500)
 }
 
-Array.from(copyButton).forEach((button) => {
-    button.addEventListener("click", (event) => {      
-        const p = event.currentTarget.parentElement.querySelector(".color-string");
-        updateColorDisplay(p, event.target);
-        updateIconDisplay(event.target);
-    });
-});
+Array.from(colorPalettes).forEach((palette) => {
+    palette.addEventListener("click", (event) => {
+        const colorString = palette.querySelector(".color-string");
+        const copyIcon = palette.querySelector(".copy-icon");
+        const colorBox = palette.querySelector(".color-wrapper");
+        
+        updateColorDisplay(colorString, copyIcon);
+        updateIconDisplay(copyIcon);
+    })
+})
 
 generateButton.addEventListener("click", () => {
     rotateIcon(generateIcon);
